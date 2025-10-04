@@ -1,0 +1,639 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FOOTPRESS.UZ — Football News Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent:#d40000;
+      --dark:#0f1720;
+      --muted:#6b6b6b;
+      --card:#ffffff;
+      --radius:12px;
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Roboto,system-ui,Arial;background:#f6f7f9;color:var(--dark);-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--maxw);margin:14px auto;padding:0 16px}
+    header.site-header{background:#fff;border-bottom:1px solid #eee;position:sticky;top:0;z-index:90;padding:10px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#000);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-family:Montserrat;font-size:20px;box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+    .brand h1{margin:0;font-size:18px;font-family:Montserrat}
+    nav.navbar{display:flex;align-items:center;gap:12px;margin-left:auto}
+    .nav-links{display:flex;gap:6px;align-items:center}
+    .nav-links a{padding:8px 12px;border-radius:8px;color:var(--dark);font-weight:600}
+    .nav-links a:hover{background:#f3f3f4}
+    .topbar{display:flex;align-items:center;gap:8px}
+    .btn{background:var(--accent);color:#fff;padding:8px 12px;border-radius:8px;border:none;cursor:pointer;font-weight:700}
+    .btn.ghost{background:transparent;color:var(--dark);border:1px solid #eee}
+
+    .layout{display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:18px}
+    @media (max-width:980px){ .layout{grid-template-columns:1fr} .nav-links{display:none} }
+    .carousel{border-radius:12px;overflow:hidden;background:#111;color:#fff;min-height:220px;display:flex;align-items:center;justify-content:center;padding:16px}
+    .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:12px}
+    @media (max-width:900px){ .cards{grid-template-columns:1fr} }
+
+    .card{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,0.04);display:flex;gap:12px;align-items:flex-start;transition:transform .18s}
+    .card:hover{transform:translateY(-6px)}
+    .card img{width:220px;height:140px;object-fit:cover;flex-shrink:0}
+    .card .info{padding:12px}
+    .card h3{margin:0 0 8px 0;font-family:Montserrat;font-size:16px}
+    .muted{color:var(--muted);font-size:13px}
+
+    .sidebar .widget{background:var(--card);padding:12px;border-radius:12px;margin-bottom:12px;box-shadow:0 8px 18px rgba(0,0,0,0.04)}
+
+    .matches .match-row{display:flex;align-items:center;justify-content:space-between;padding:8px 6px;border-bottom:1px dashed #eee}
+    .matches .match-row:last-child{border-bottom:none}
+
+    footer.site-footer{margin-top:28px;padding:18px 0;border-top:1px solid #f0f0f0;background:transparent}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+
+    .admin-panel{position:fixed;right:18px;bottom:18px;background:linear-gradient(180deg,#fff,#fafafa);border-radius:12px;padding:12px;box-shadow:0 12px 30px rgba(0,0,0,0.12);z-index:120;max-width:520px;width:calc(100% - 32px);display:none;max-height:90vh;overflow:auto}
+    .admin-panel.open{display:block}
+    .form-row{display:flex;gap:8px;margin-bottom:8px}
+    .form-row input,.form-row select,.form-row textarea{flex:1;padding:8px;border-radius:8px;border:1px solid #e6e6e6}
+
+    .article-cover{width:100%;height:420px;object-fit:cover;border-radius:12px}
+    .article-content{background:var(--card);padding:20px;border-radius:12px;margin-top:12px}
+
+    @media (max-width:600px){
+      .logo{width:44px;height:44px;font-size:18px}
+      .brand h1{font-size:16px}
+      .nav-links a{padding:6px 8px;font-size:14px}
+      .article-cover{height:240px}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container" style="display:flex;align-items:center;gap:12px;">
+      <div class="brand">
+        <div class="logo">FP</div>
+        <div>
+          <h1>FOOTPRESS.UZ</h1>
+          <div class="muted" style="font-size:13px">Professional football news</div>
+        </div>
+      </div>
+
+      <nav class="navbar" style="margin-left:auto">
+        <div class="nav-links">
+          <a href="#" data-link="home">Home</a>
+          <a href="#news" data-link="news">News</a>
+          <a href="#matchcentre" data-link="matchcentre">Match Centre</a>
+          <a href="#teams" data-link="teams">Teams</a>
+          <a href="#about" data-link="about">About</a>
+        </div>
+
+        <div class="topbar">
+          <input id="searchInput" placeholder="Search news..." style="padding:8px;border-radius:999px;border:1px solid #eee"/>
+          <button class="btn ghost" id="searchBtn">Search</button>
+          <button class="btn" id="adminBtn">Admin</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="app">
+    <div id="page-home" class="page">
+      <div class="layout">
+        <div>
+          <div class="carousel" id="topCarousel">Top stories will appear here</div>
+
+          <h2 style="margin-top:18px;font-family:Montserrat">Latest News</h2>
+          <div id="newsList" class="cards"></div>
+        </div>
+
+        <aside class="sidebar">
+          <div class="widget matches" id="upcomingMatches">
+            <h4 style="margin:0 0 8px 0;font-family:Montserrat">Upcoming Fixtures</h4>
+            Loading...
+          </div>
+
+          <div class="widget" id="adsWidget">
+            <h4 style="margin:0 0 8px 0;font-family:Montserrat">Advertisements</h4>
+            <div id="adsBox"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div id="page-news" class="page" style="display:none">
+      <div style="display:flex;gap:20px;align-items:flex-start">
+        <div style="flex:1">
+          <h2 style="font-family:Montserrat">All News</h2>
+          <div id="allNewsList"></div>
+        </div>
+        <aside style="width:320px">
+          <div class="widget matches" id="latestResults">
+            <h4 style="margin:0 0 8px 0;font-family:Montserrat">Latest Results</h4>
+            Loading...
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div id="page-article" class="page" style="display:none">
+      <a href="#" id="backToNews" style="text-decoration:none;color:var(--accent)">← Back</a>
+      <h1 id="articleTitle" style="font-family:Montserrat"></h1>
+      <div class="muted" id="articleDate"></div>
+      <img id="articleCover" class="article-cover" src="" alt="cover" />
+      <div class="article-content" id="articleBody"></div>
+      <h3 style="margin-top:12px">Related</h3>
+      <div id="relatedArticles" class="cards"></div>
+    </div>
+
+    <div id="page-matchcentre" class="page" style="display:none">
+      <h2 style="font-family:Montserrat">Match Centre</h2>
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">
+        <select id="competitionSelect"></select>
+        <button class="btn" id="loadCompBtn">Load</button>
+      </div>
+
+      <div class="layout">
+        <div>
+          <div class="matches widget" id="compMatches">Choose competition and click Load</div>
+          <div style="height:18px"></div>
+          <div class="widget" id="compFixtures">Fixtures will appear here</div>
+        </div>
+
+        <aside class="sidebar">
+          <div class="widget" id="compStandings">Standings will appear here</div>
+        </aside>
+      </div>
+    </div>
+
+    <div id="page-teams" class="page" style="display:none">
+      <h2 style="font-family:Montserrat">Teams</h2>
+      <div class="teams-grid" id="teamsGrid"></div>
+      <div id="teamDetail" style="margin-top:12px;display:none"></div>
+    </div>
+
+    <div id="page-about" class="page" style="display:none">
+      <h2 style="font-family:Montserrat">About FOOTPRESS.UZ</h2>
+      <p>FOOTPRESS.UZ — mission: deliver accurate, timely football coverage.</p>
+      <p>Contact: contact@footpress.uz</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <strong>FOOTPRESS.UZ</strong> <span class="muted"> All rights reserved.</span></div>
+      <div class="muted">Follow: FB • X • Instagram • Telegram</div>
+    </div>
+  </footer>
+
+  <!-- Admin Panel -->
+  <div id="adminPanel" class="admin-panel" aria-hidden="true">
+    <h3>Admin Panel</h3>
+    <div class="muted" style="font-size:13px">Admin actions — secret code protected. Change secretCode in the script.</div>
+
+    <hr/>
+    <h4>News — Add / Edit / Delete</h4>
+    <input id="newsId" type="hidden" />
+    <div class="form-row"><input id="newsTitle" placeholder="Title" /></div>
+    <div class="form-row"><input id="newsCategory" placeholder="Category (transfer, local, international)" /></div>
+    <div class="form-row"><input id="newsImageUrl" placeholder="Cover image URL (required)" /></div>
+    <div class="form-row"><textarea id="newsContent" placeholder="Content (HTML allowed)" style="height:140px"></textarea></div>
+    <div style="display:flex;gap:8px;margin-bottom:8px">
+      <button class="btn" id="saveNewsBtn">Save News</button>
+      <button class="btn ghost" id="clearNewsBtn">Clear</button>
+      <button class="btn ghost" id="listNewsBtn">List News</button>
+    </div>
+
+    <hr/>
+    <h4>Advertisements</h4>
+    <div class="form-row"><input id="adId" type="hidden" /><input id="adImageUrl" placeholder="Ad image URL (required)" /></div>
+    <div class="form-row"><input id="adLink" placeholder="Ad destination link" /></div>
+    <div style="display:flex;gap:8px;margin-bottom:8px">
+      <button class="btn" id="saveAdBtn">Save Ad</button>
+      <button class="btn ghost" id="listAdsBtn">List Ads</button>
+    </div>
+
+    <div id="adminLists" style="max-height:320px;overflow:auto"></div>
+
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px">
+      <button class="btn ghost" id="closeAdmin">Close</button>
+    </div>
+  </div>
+
+  <!-- Firebase modular SDKs -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-analytics.js";
+    import { getFirestore, collection, addDoc, doc, setDoc, getDocs, getDoc, updateDoc, deleteDoc, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
+    import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-storage.js";
+
+    // ------- CONFIG (you provided) -------
+    const firebaseConfig = {
+      apiKey: "AIzaSyBssS_gBpvW7CWdp30YhfN6-kwUiWYEkZ4",
+      authDomain: "footpress-41dbf.firebaseapp.com",
+      projectId: "footpress-41dbf",
+      storageBucket: "footpress-41dbf.firebasestorage.app",
+      messagingSenderId: "276966686489",
+      appId: "1:276966686489:web:6ae45885be7d05c4cf4f88",
+      measurementId: "G-RBKT63W6ZC"
+    };
+    const app = initializeApp(firebaseConfig);
+    try{ getAnalytics(app); }catch(e){ /* ignore */ }
+
+    const db = getFirestore(app);
+    const storage = getStorage(app);
+
+    // Football-Data.org key (you provided)
+    const FOOTBALL_DATA_API_KEY = "eaaad9c2293045c68edacdc58a8390d6";
+
+    // CORS proxy prefix - helps avoid CORS issues (useful when opening locally)
+    // This proxy prefixes the target URL, e.g. https://corsproxy.io/?https://api.football-data.org/v4/...
+    const CORS_PROXY = "https://corsproxy.io/?";
+
+    // Admin secret - change before production
+    const secretCode = "S3CR3T_CODE";
+
+    // Simple router
+    function showPage(page){
+      document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+      const el = document.getElementById('page-'+page);
+      if(el) el.style.display='block';
+      window.scrollTo(0,0);
+    }
+    function routeFromHash(){
+      const h = location.hash.replace('#','') || 'home';
+      const map = { home:'home', news:'news', matchcentre:'matchcentre', teams:'teams', about:'about' };
+      Object.values(map).forEach(v=> document.getElementById('page-'+v) && (document.getElementById('page-'+v).style.display='none'));
+      const target = map[h] ? map[h] : 'home';
+      document.getElementById('page-'+target).style.display='block';
+    }
+    window.addEventListener('hashchange', routeFromHash);
+
+    const el = (t,c)=>{ const e = document.createElement(t); if(c) e.className=c; return e };
+
+    // Carousel
+    function renderCarousel(items){
+      const c = document.getElementById('topCarousel');
+      if(!items.length){ c.innerHTML = '<div class="muted">No top stories yet</div>'; return; }
+      c.innerHTML='';
+      const it = items[0];
+      const wrap = el('div');
+      wrap.style.width='100%';
+      wrap.innerHTML = `<div style="display:flex;gap:12px;align-items:center">
+        <img src="${it.cover||'https://via.placeholder.com/800x400?text=FOOTPRESS'}" style="width:40%;height:220px;object-fit:cover;border-radius:8px;"/>
+        <div style="flex:1"><h2 style="margin:0">${it.title}</h2><div class="muted">${new Date(it.date).toLocaleString()}</div><p class="muted">${(it.content||'').replace(/<[^>]*>?/gm,'').slice(0,220)}...</p></div>
+      </div>`;
+      c.appendChild(wrap);
+    }
+
+    // ------------------ News CRUD ------------------
+    async function loadLatestNews(limitCount=6){
+      const newsList = document.getElementById('newsList');
+      newsList.innerHTML = 'Loading...';
+      try{
+        const q = query(collection(db,'news'), orderBy('date','desc'), limit(limitCount));
+        const snap = await getDocs(q);
+        const items = snap.docs.map(d=>({id:d.id, ...d.data()}));
+        newsList.innerHTML='';
+        items.forEach(it=>{
+          const a = el('a','card'); a.href='#';
+          a.addEventListener('click', (e)=>{ e.preventDefault(); openArticle(it.id); });
+          const img = document.createElement('img'); img.src = it.cover || 'https://via.placeholder.com/400x300?text=No+Image';
+          a.appendChild(img);
+          const info = el('div','info');
+          info.innerHTML = `<h3>${it.title}</h3><div class="muted">${new Date(it.date).toLocaleString()}</div><p class="muted">${(it.content||'').replace(/<[^>]*>?/gm,'').slice(0,140)}...</p>`;
+          a.appendChild(info);
+          newsList.appendChild(a);
+        });
+        const top = items.filter(i=>i.topStory).concat(items).slice(0,5);
+        renderCarousel(top);
+      }catch(err){ console.error(err); newsList.innerHTML='Failed to load news'; }
+    }
+
+    async function loadAllNews(){
+      const list = document.getElementById('allNewsList');
+      list.innerHTML = 'Loading...';
+      try{
+        const q = query(collection(db,'news'), orderBy('date','desc'));
+        const snap = await getDocs(q);
+        list.innerHTML='';
+        snap.forEach(docSnap=>{
+          const it = {id:docSnap.id, ...docSnap.data()};
+          const card = el('div','card');
+          const img = document.createElement('img'); img.src = it.cover || 'https://via.placeholder.com/400x300';
+          card.appendChild(img);
+          const info = el('div','info');
+          info.innerHTML = `<h3>${it.title}</h3><div class="muted">${new Date(it.date).toLocaleString()} • ${it.category||'General'}</div><p class="muted">${(it.content||'').replace(/<[^>]*>?/gm,'').slice(0,140)}...</p>
+            <div style="margin-top:8px;display:flex;gap:8px"><button class="btn" data-id="${it.id}" data-action="edit">Edit</button><button class="btn ghost" data-id="${it.id}" data-action="delete">Delete</button></div>`;
+          card.appendChild(info);
+          list.appendChild(card);
+        });
+      }catch(err){ console.error(err); list.innerHTML='Failed to load news'; }
+    }
+
+    async function openArticle(id){
+      const docRef = doc(db,'news',id);
+      const snap = await getDoc(docRef);
+      if(!snap.exists()){ alert('Article not found'); return; }
+      const data = snap.data();
+      document.getElementById('articleTitle').innerText = data.title;
+      document.getElementById('articleDate').innerText = new Date(data.date).toLocaleString();
+      document.getElementById('articleCover').src = data.cover || 'https://via.placeholder.com/1400x600';
+      document.getElementById('articleBody').innerHTML = data.content || '';
+      // related (simple same category)
+      const relEl = document.getElementById('relatedArticles'); relEl.innerHTML='';
+      const q = query(collection(db,'news'), orderBy('date','desc'));
+      const all = await getDocs(q);
+      all.forEach(s=>{ if(s.id===id) return; const d=s.data(); const card=el('a','card'); card.href='#'; card.addEventListener('click',(e)=>{ e.preventDefault(); openArticle(s.id)}); const img=document.createElement('img'); img.src=d.cover||'https://via.placeholder.com/400x300'; card.appendChild(img); const info=el('div','info'); info.innerHTML=`<h3>${d.title}</h3><div class="muted">${new Date(d.date).toLocaleDateString()}</div>`; card.appendChild(info); relEl.appendChild(card); });
+      // show article page
+      document.getElementById('page-news').style.display='none';
+      document.getElementById('page-article').style.display='block';
+      history.pushState(null,'', '#article-'+id);
+      document.getElementById('backToNews').onclick = (e)=>{ e.preventDefault(); history.pushState(null,'','#news'); routeFromHash(); };
+    }
+
+    // Admin: open
+    document.getElementById('adminBtn').addEventListener('click', ()=>{
+      const code = prompt('Enter admin secret code:');
+      if(code===secretCode){ openAdmin(); } else alert('Wrong code');
+    });
+    function openAdmin(){ const pnl=document.getElementById('adminPanel'); pnl.classList.add('open'); pnl.setAttribute('aria-hidden','false'); }
+    document.getElementById('closeAdmin').addEventListener('click', ()=>{ const pnl=document.getElementById('adminPanel'); pnl.classList.remove('open'); pnl.setAttribute('aria-hidden','true'); });
+
+    // Save news (create/update) - image via URL only
+    document.getElementById('saveNewsBtn').addEventListener('click', async ()=>{
+      const id = document.getElementById('newsId').value || null;
+      const title = document.getElementById('newsTitle').value.trim();
+      const category = document.getElementById('newsCategory').value.trim() || 'general';
+      const content = document.getElementById('newsContent').value.trim();
+      const cover = document.getElementById('newsImageUrl').value.trim();
+      if(!title || !content || !cover){ alert('Title, content and cover image URL are required'); return; }
+      const data = { title, category, content, cover, date: new Date().toISOString(), topStory: false };
+      try{
+        if(id){
+          await setDoc(doc(db,'news',id), data, { merge:true });
+          alert('Article updated');
+        } else {
+          const newRef = await addDoc(collection(db,'news'), data);
+          alert('Article created (id: '+newRef.id+')');
+        }
+        loadLatestNews(); loadAllNews(); adminListNews();
+      }catch(err){ console.error(err); alert('Save failed'); }
+    });
+
+    document.getElementById('clearNewsBtn').addEventListener('click', ()=>{
+      document.getElementById('newsId').value=''; document.getElementById('newsTitle').value=''; document.getElementById('newsCategory').value=''; document.getElementById('newsImageUrl').value=''; document.getElementById('newsContent').value='';
+    });
+
+    // Admin list news (with edit/delete)
+    async function adminListNews(){
+      const container = document.getElementById('adminLists');
+      container.innerHTML = '<strong>Loading news...</strong>';
+      try{
+        const q = query(collection(db,'news'), orderBy('date','desc'));
+        const snap = await getDocs(q);
+        container.innerHTML='';
+        snap.forEach(s=>{
+          const d = s.data();
+          const row = el('div'); row.style.display='flex'; row.style.justifyContent='space-between'; row.style.alignItems='center'; row.style.gap='8px'; row.style.padding='8px'; row.style.borderBottom='1px solid #f0f0f0';
+          row.innerHTML = `<div style="display:flex;gap:8px;align-items:center"><img src="${d.cover||'https://via.placeholder.com/80'}" style="width:80px;height:50px;object-fit:cover;border-radius:6px"/><div><strong>${d.title}</strong><div class="muted">${new Date(d.date).toLocaleString()}</div></div></div><div style="display:flex;gap:6px"><button class="btn" data-id="${s.id}" data-action="edit">Edit</button><button class="btn ghost" data-id="${s.id}" data-action="delete">Delete</button></div>`;
+          container.appendChild(row);
+        });
+        // handlers
+        container.querySelectorAll('button').forEach(b=>{
+          const act = b.dataset.action; const id=b.dataset.id;
+          b.addEventListener('click', async ()=>{
+            if(act==='edit'){
+              const snapDoc = await getDoc(doc(db,'news',id));
+              if(!snapDoc.exists()){ alert('Not found'); return; }
+              const data = snapDoc.data();
+              document.getElementById('newsId').value = id;
+              document.getElementById('newsTitle').value = data.title || '';
+              document.getElementById('newsCategory').value = data.category || '';
+              document.getElementById('newsImageUrl').value = data.cover || '';
+              document.getElementById('newsContent').value = data.content || '';
+              window.scrollTo({top:document.getElementById('adminPanel').offsetTop, behavior:'smooth'});
+            } else if(act==='delete'){
+              if(!confirm('Delete article?')) return;
+              await deleteDoc(doc(db,'news',id));
+              alert('Deleted');
+              adminListNews(); loadLatestNews(); loadAllNews();
+            }
+          });
+        });
+      }catch(err){ console.error(err); container.innerHTML='Failed to load'; }
+    }
+
+    // Ads CRUD (image via URL)
+    document.getElementById('saveAdBtn').addEventListener('click', async ()=>{
+      const id = document.getElementById('adId').value || null;
+      const image = document.getElementById('adImageUrl').value.trim();
+      const link = document.getElementById('adLink').value.trim() || '#';
+      if(!image){ alert('Ad image URL required'); return; }
+      try{
+        if(id){
+          await setDoc(doc(db,'ads',id), { image, link, created: new Date().toISOString() }, { merge:true });
+          alert('Ad updated');
+        } else {
+          await addDoc(collection(db,'ads'), { image, link, created: new Date().toISOString() });
+          alert('Ad created');
+        }
+        loadAds(); adminListAds();
+      }catch(err){ console.error(err); alert('Save ad failed'); }
+    });
+
+    async function adminListAds(){
+      // append after news list in adminLists
+      try{
+        const q = query(collection(db,'ads'), orderBy('created','desc'));
+        const snap = await getDocs(q);
+        let html = '<h4 style="margin:8px 0">Ads</h4>';
+        snap.forEach(s=>{
+          const d=s.data();
+          html += `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px;border-bottom:1px solid #f0f0f0"><div style="display:flex;gap:8px;align-items:center"><img src="${d.image||'https://via.placeholder.com/80'}" style="width:80px;height:50px;object-fit:cover;border-radius:6px"/><a href="${d.link||'#'}" target="_blank">${d.link||'—'}</a></div><div style="display:flex;gap:8px"><button class="btn" data-id="${s.id}" data-action="editAd">Edit</button><button class="btn ghost" data-id="${s.id}" data-action="deleteAd">Delete</button></div></div>`;
+        });
+        const container = document.getElementById('adminLists');
+        container.innerHTML = container.innerHTML + html;
+        // handlers
+        container.querySelectorAll('button[data-action="editAd"]').forEach(b=>{
+          b.addEventListener('click', async ()=>{
+            const id = b.dataset.id;
+            const snap = await getDoc(doc(db,'ads',id));
+            if(!snap.exists()){ alert('Not found'); return; }
+            const data = snap.data();
+            document.getElementById('adId').value = id;
+            document.getElementById('adImageUrl').value = data.image || '';
+            document.getElementById('adLink').value = data.link || '';
+            window.scrollTo({top:document.getElementById('adminPanel').offsetTop, behavior:'smooth'});
+          });
+        });
+        container.querySelectorAll('button[data-action="deleteAd"]').forEach(b=>{
+          b.addEventListener('click', async ()=>{
+            const id = b.dataset.id;
+            if(!confirm('Delete ad?')) return;
+            await deleteDoc(doc(db,'ads',id));
+            alert('Deleted');
+            adminListAds(); loadAds();
+          });
+        });
+      }catch(err){ console.error(err); }
+    }
+
+    async function loadAds(){
+      const box = document.getElementById('adsBox');
+      box.innerHTML = 'Loading...';
+      try{
+        const q = query(collection(db,'ads'), orderBy('created','desc'));
+        const snap = await getDocs(q);
+        box.innerHTML='';
+        snap.forEach(s=>{
+          const d = s.data();
+          const a = el('a'); a.href = d.link || '#'; a.target='_blank'; a.style.display='block'; a.style.marginBottom='8px';
+          const img = document.createElement('img'); img.src = d.image || 'https://via.placeholder.com/300x250'; img.style.width='100%'; img.style.borderRadius='8px'; img.style.display='block';
+          a.appendChild(img);
+          box.appendChild(a);
+        });
+      }catch(err){ console.error(err); box.innerHTML='No ads'; }
+    }
+
+    // ---------------- Football-Data integration ----------------
+    const FD_BASE = 'https://api.football-data.org/v4';
+    const competitions = [
+      {id:'PL', name:'Premier League'},
+      {id:'PD', name:'La Liga'},
+      {id:'SA', name:'Serie A'},
+      {id:'BL1', name:'Bundesliga'},
+      {id:'CL', name:'UEFA Champions League'}
+    ];
+    async function fdFetch(path){
+      if(!FOOTBALL_DATA_API_KEY) return { error:'Missing FD API key' };
+      try{
+        const url = CORS_PROXY + encodeURIComponent(FD_BASE + path);
+        const res = await fetch(url, { headers: { 'X-Auth-Token': FOOTBALL_DATA_API_KEY } });
+        if(!res.ok){ const txt = await res.text(); return { error: res.status + ' ' + txt }; }
+        return await res.json();
+      }catch(err){ return { error: err.message }; }
+    }
+
+    async function populateCompetitions(){
+      const sel = document.getElementById('competitionSelect');
+      sel.innerHTML='';
+      competitions.forEach(c=>{ const o = document.createElement('option'); o.value=c.id; o.textContent=c.name; sel.appendChild(o); });
+    }
+
+    async function loadUpcomingMatches(){
+      const elmt = document.getElementById('upcomingMatches');
+      elmt.innerHTML = '<div class="muted">Loading...</div>';
+      const data = await fdFetch('/matches?status=SCHEDULED&limit=6');
+      if(data.error){ elmt.innerHTML = `<div class="muted">${data.error}</div>`; return; }
+      elmt.innerHTML='';
+      (data.matches||[]).slice(0,6).forEach(m=>{
+        const row = el('div','match-row');
+        row.innerHTML = `<div class="team">${m.homeTeam.name} <span class="muted">v</span> ${m.awayTeam.name}</div><div class="muted">${new Date(m.utcDate).toLocaleString()}</div>`;
+        elmt.appendChild(row);
+      });
+    }
+
+    async function loadLatestResults(){
+      const el = document.getElementById('latestResults');
+      el.innerHTML = '<div class="muted">Loading...</div>';
+      const data = await fdFetch('/matches?status=FINISHED&limit=6');
+      if(data.error){ el.innerHTML = `<div class="muted">${data.error}</div>`; return; }
+      el.innerHTML='';
+      (data.matches||[]).slice(0,6).forEach(m=>{
+        const row = el('div','match-row');
+        const home = m.score.fullTime.home ?? '';
+        const away = m.score.fullTime.away ?? '';
+        row.innerHTML = `<div class="team">${m.homeTeam.name} <strong>${home}</strong> - <strong>${away}</strong> ${m.awayTeam.name}</div><div class="muted">${new Date(m.utcDate).toLocaleDateString()}</div>`;
+        el.appendChild(row);
+      });
+    }
+
+    async function loadCompetitionData(code){
+      const matchesEl = document.getElementById('compMatches');
+      const standingsEl = document.getElementById('compStandings');
+      matchesEl.innerHTML='Loading...'; standingsEl.innerHTML='Loading...';
+      const matches = await fdFetch(`/competitions/${code}/matches`);
+      const standings = await fdFetch(`/competitions/${code}/standings`);
+      if(matches.error) matchesEl.innerHTML = `<div class="muted">${matches.error}</div>`;
+      else {
+        matchesEl.innerHTML='';
+        (matches.matches||[]).slice(0,12).forEach(m=>{
+          const r = el('div','match-row');
+          r.innerHTML = `<div class="team">${new Date(m.utcDate).toLocaleString()} - ${m.homeTeam.name} vs ${m.awayTeam.name}</div>`;
+          matchesEl.appendChild(r);
+        });
+      }
+      if(standings.error) standingsEl.innerHTML = `<div class="muted">${standings.error}</div>`;
+      else {
+        standingsEl.innerHTML='';
+        (standings.standings||[]).slice(0,1).forEach(group=>{
+          group.table.slice(0,10).forEach(row=>{
+            const r = el('div','match-row');
+            r.innerHTML = `<div>${row.position}. ${row.team.name}</div><div class="muted">${row.points} pts</div>`;
+            standingsEl.appendChild(r);
+          });
+        });
+      }
+    }
+
+    // Teams (sample)
+    const sampleTeams = [
+      {id:64,name:'Liverpool',crest:'https://crests.football-data.org/64.png'},
+      {id:65,name:'Manchester City',crest:'https://crests.football-data.org/65.png'},
+      {id:86,name:'Real Madrid',crest:'https://crests.football-data.org/86.png'}
+    ];
+    function renderTeams(){
+      const g = document.getElementById('teamsGrid');
+      if(!g) return;
+      g.innerHTML='';
+      sampleTeams.forEach(t=>{
+        const card = el('div','matches'); card.style.display='flex'; card.style.alignItems='center'; card.style.justifyContent='space-between'; card.style.marginBottom='8px'; card.style.padding='8px';
+        card.innerHTML = `<div style="display:flex;align-items:center;gap:12px"><img src="${t.crest}" style="width:46px;height:46px;object-fit:contain"/><div><strong>${t.name}</strong></div></div><button class="btn" data-team="${t.id}">Open</button>`;
+        g.appendChild(card);
+        card.querySelector('button').addEventListener('click', ()=> openTeam(t.id));
+      });
+    }
+    async function openTeam(teamId){
+      const teamDetail = document.getElementById('teamDetail');
+      teamDetail.style.display='block';
+      teamDetail.innerHTML = '<div class="widget">Loading...</div>';
+      const data = await fdFetch(`/teams/${teamId}/matches?limit=10`);
+      if(data.error){ teamDetail.innerHTML = `<div class="muted">${data.error}</div>`; return; }
+      const html = ['<h3>Recent matches</h3>'];
+      (data.matches||[]).slice(0,8).forEach(m=> html.push(`<div class="match-row">${new Date(m.utcDate).toLocaleDateString()} - ${m.homeTeam.name} ${m.score.fullTime.home ?? ''} - ${m.score.fullTime.away ?? ''} ${m.awayTeam.name}</div>`));
+      teamDetail.innerHTML = html.join('');
+    }
+
+    // Search
+    document.getElementById('searchBtn').addEventListener('click', async ()=>{
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      if(!q) return alert('Type a query');
+      const results = [];
+      const snap = await getDocs(query(collection(db,'news'), orderBy('date','desc')));
+      snap.forEach(s=>{ const d=s.data(); if((d.title||'').toLowerCase().includes(q) || (d.content||'').toLowerCase().includes(q)) results.push({id:s.id,...d}); });
+      showPage('news');
+      document.getElementById('allNewsList').innerHTML='';
+      results.forEach(it=>{
+        const card = el('div','card');
+        const img = document.createElement('img'); img.src = it.cover || 'https://via.placeholder.com/400x300';
+        card.appendChild(img);
+        const info = el('div','info'); info.innerHTML = `<h3>${it.title}</h3><div class="muted">${new Date(it.date).toLocaleString()}</div><p class="muted">${(it.content||'').replace(/<[^>]*>?/gm,'').slice(0,140)}...</p>`;
+        card.appendChild(info);
+        document.getElementById('allNewsList').appendChild(card);
+      });
+    });
+
+    // Init
+    async function init(){
+      populateCompetitions();
+      loadLatestNews(); loadAllNews(); loadAds(); loadUpcomingMatches(); loadLatestResults(); renderTeams();
+      document.getElementById('loadCompBtn').addEventListener('click', ()=>{ const code=document.getElementById('competitionSelect').value; loadCompetitionData(code); });
+      document.querySelectorAll('[data-link]').forEach(a=> a.addEventListener('click', e=>{ e.preventDefault(); const p=a.dataset.link; history.pushState(null,'','#'+p); routeFromHash(); }));
+      document.getElementById('listNewsBtn').addEventListener('click', adminListNews);
+      document.getElementById('listAdsBtn').addEventListener('click', adminListAds);
+      routeFromHash();
+    }
+    init();
+
+  </script>
+</body>
+</html>
